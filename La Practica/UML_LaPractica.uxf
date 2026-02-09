@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="15.1.0">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates>
+      <x>10</x>
+      <y>10</y>
+      <w>1650</w>
+      <h>890</h>
+    </coordinates>
+    <panel_attributes>La Practica</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>50</y>
+      <w>460</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>Humano
+--
++Humano(String nombre, int puntuacion)
++responderMate(PreguntasMate pregunta, Scanner teclado): int
++responderLengua(PreguntasLengua pregunta, Scanner teclado): String
++responderIngles(PreguntasIngles pregunta, Scanner teclado):char
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>560</x>
+      <y>50</y>
+      <w>430</w>
+      <h>300</h>
+    </coordinates>
+    <panel_attributes>Juego
+--
+teclado : Scanner
+numJugadores: int
+partida:Partida
+bots: int
+nombreJugador: String
+opcion: int
+--
++opcion4(Scanner teclado, Partida partida): void
++anyadirbot4(Partida partida, int cpunumero): void
++eliminarJugadorPartida4(Scanner teclado, Partida partida):void
++anyadirJugadorPartida4(Scanner teclado, Partida partida): void
++menuPrincipal(): void
++opcionUno(Scanner teclado, Partida partida): void
++partidaIniciada(Scanner teclado, Partida partida): void
++preguntasInglesJugar(Scanner teclado, Jugador Player): void
++preguntasLenguaJugar(Scanner teclado, Jugador Player): void
++preguntasMateJugar(Scanner teclado, Jugador Player): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>220</y>
+      <w>460</w>
+      <h>230</h>
+    </coordinates>
+    <panel_attributes>/Jugador/
+--
+-nombre: String
+-puntuacion: int
+#eshumano: boolean
+--
++isEshumano():boolean
++getNombre():String
++setNombre(String nombre):void
++getPuntuacion(): int
++setPuntuacion(int puntuacion):void
++compareTo(Jugador otroJugador): int
++responderMate(PreguntasMate pregunta, Scanner teclado): int
++responderLengua(PreguntasLengua pregunta, Scanner teclado): String
++responderIngles(PreguntasIngles pregunta, Scanner teclado): char
+
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1350</x>
+      <y>300</y>
+      <w>260</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>/Preguntas/
+--
+#tipo: String
+--
++Preguntas(String tipo)
++getTipo: String</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1450</x>
+      <y>480</y>
+      <w>200</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>PreguntasIngles
+--
+-correcta: String
+-opciones: List&lt;String&gt;
+-question: String
+--
++PreguntasIngles()
++mostrarPreguntas(): void
++comprobarRespuesta(): char
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1160</x>
+      <y>40</y>
+      <w>490</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>PreguntasLengua
+--
+-palabra: String
+-palabraParcial: String
+--
++PreguntasLengua()
++getPalabra(): String
++elegirPalabraAleatoria(): void
++ocultarLetras(): void
++generateIndicesOcultar(int longitudPalabra, int letras Ocultas): List &lt;Integer&gt;</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1260</x>
+      <y>470</y>
+      <w>180</w>
+      <h>150</h>
+    </coordinates>
+    <panel_attributes>PreguntasMate
+--
+-expresion: String
+-respuesta: int
+--
++PreguntasMate()
++getExpresion(): String
++getRespuesta():int
++generarExpresion(): void
++calcularRespuesta(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>20</x>
+      <y>510</y>
+      <w>460</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>CPU
+--
++CPU(String nombre, int puntuacion)
++responderMate(PreguntasMate pregunta, Scanner teclado): int
++responderLengua(PreguntasLengua pregunta, Scanner teclado): String
++responderIngles(PreguntasIngles pregunta, Scanner teclado):char</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>500</x>
+      <y>480</y>
+      <w>290</w>
+      <h>390</h>
+    </coordinates>
+    <panel_attributes>Partida
+--
+-numJugadores: int
+-maxJugadores: int
+-numPreguntas: int
+-jugadoresPartida: ArrayList&lt;Jugador&gt;
+-historico: Path
+-ranking: Path
+-jugadoresRanking: ArrayList&lt;Jugador&gt;
+--
++getNumJugadores(): int
++setNumJugadores(int numJugadores): void
++getMaxJugadores(): int
++getNumPreguntas(): int
++setNumPreguntas():void
++getJugadoresPartida(): ArrayList&lt;Jugador&gt;
++addJugadoresPartida(Jugador player): void
++mostrarJugadoresPartida(): void
++ordenarPorPuntuacion(): void
++guardarHistorico(): void
++mostrarHistorico():void
++actualizarRanking(): void
++cargarRanking(): void
++agregarAlRanking(Jugador jugador): void
++mostrarRanking(): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>810</x>
+      <y>480</y>
+      <w>420</w>
+      <h>230</h>
+    </coordinates>
+    <panel_attributes>Logger
+--
+-LOG_PATH: Path
+-DATE_FORMAT: SimpleDateFormat
+-TIME_FORMAT: SimpleDateFormat
+-FILE_DATE_FORMAT: SimpleDateFormat
+--
++log(String message): void
++shouldRotateLog(File logFile): boolean
++rotateLog(File logfile): void
++getLastLine(File File): String
++logJugadorAñadido(String nombrejugador): void
++logJugadorEliminado(String nombreJugador): void
++logInicioPartida(int jugadoresHumanos, int jugadoresCPU): void
++logFinPartida(int jugadores, String nombreGanador): void</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>230</x>
+      <y>140</y>
+      <w>30</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;10.0;80.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>230</x>
+      <y>440</y>
+      <w>30</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1390</x>
+      <y>180</y>
+      <w>110</w>
+      <h>140</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;90.0;120.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1340</x>
+      <y>380</y>
+      <w>80</w>
+      <h>110</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;90.0;60.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1480</x>
+      <y>380</y>
+      <w>90</w>
+      <h>120</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>70.0;100.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1540</x>
+      <y>250</y>
+      <w>100</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>diccionario.txt</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>1540</x>
+      <y>680</y>
+      <w>100</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>ingles.txt</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1580</x>
+      <y>180</y>
+      <w>30</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;70.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1590</x>
+      <y>600</y>
+      <w>30</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>250</x>
+      <y>700</y>
+      <w>100</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>historico.txt</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>250</x>
+      <y>760</y>
+      <w>100</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>ranking.txt</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>970</x>
+      <y>780</y>
+      <w>100</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>salida.log</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>340</x>
+      <y>700</y>
+      <w>180</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>340</x>
+      <y>760</y>
+      <w>180</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;10.0;160.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>1010</x>
+      <y>700</y>
+      <w>30</w>
+      <h>100</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;..</panel_attributes>
+    <additional_attributes>10.0;80.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>470</x>
+      <y>250</y>
+      <w>110</w>
+      <h>30</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;90.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>980</x>
+      <y>260</y>
+      <w>390</w>
+      <h>70</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>370.0;50.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>470</x>
+      <y>370</y>
+      <w>190</w>
+      <h>130</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;10.0;170.0;110.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>720</x>
+      <y>340</y>
+      <w>30</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;140.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>890</x>
+      <y>340</y>
+      <w>30</w>
+      <h>160</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;-</panel_attributes>
+    <additional_attributes>10.0;140.0;10.0;10.0</additional_attributes>
+  </element>
+</diagram>

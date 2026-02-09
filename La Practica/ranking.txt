@@ -1,0 +1,6 @@
+hugo: 8
+aitana: 2
+aita: 0
+erik: 0
+paco: 0
+manolo: 0
